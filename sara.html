@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Message</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff00;
+font-family:monospace;
+font-size:22px;
+padding:40px;
+}
+
+#heart{
+display:none;
+text-align:center;
+font-size:70px;
+color:red;
+margin-top:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<div id="heart">
+Sara ❤️<br>
+I Love You
+</div>
+
+<script>
+
+let messages=[
+"Accessing Sara's heart...",
+"Loading feelings...",
+"Checking love database...",
+"Connection established...",
+"Opening secret message..."
+];
+
+let i=0;
+
+function typeText(){
+
+if(i<messages.length){
+
+document.getElementById("text").innerHTML+=messages[i]+"<br>";
+
+i++;
+
+setTimeout(typeText,1200);
+
+}else{
+
+setTimeout(()=>{
+document.getElementById("heart").style.display="block";
+},1000);
+
+}
+
+}
+
+typeText();
+
+</script>
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
